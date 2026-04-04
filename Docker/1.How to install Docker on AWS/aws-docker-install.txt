@@ -1,0 +1,28 @@
+1) first upadate the vm
+
+# sudo apt-get update
+
+2)to install docker.io
+
+#sudo apt-get install docker.io
+
+3) To check whether Docker service is running
+
+#sudo systemctl status docker
+
+4) Docker Cointainer 
+
+#docker ps 
+
+5)Add ubuntu to the docker group then refresh sesssion
+
+#sudo usermod -aG docker ubuntu
+#newgrp docker
+
+6)see log of cointainer 
+
+#docker logs <cointainer id>
+
+7)see the logs real time attach to terminal
+
+#docker attach <cointainer id>

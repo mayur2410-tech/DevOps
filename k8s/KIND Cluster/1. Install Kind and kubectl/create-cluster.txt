@@ -1,0 +1,34 @@
+1) Create CLuster using config file 
+ 
+vim config.yml
+
+```
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+nodes:
+  - role: control-plane           //master node
+    image: kindest/node:v1.34.0    //image of it from dokcer
+  - role: worker			// 3 worker nodes
+    image: kindest/node:v1.34.0
+  - role: worker
+    image: kindest/node:v1.34.0
+  - role: worker
+    image: kindest/node:v1.34.0
+    extraPortMappings:			//port mapping
+      - cointainerPort: 80
+        hostPort: 80
+        protocol: TCP
+      - cointainerPort: 443
+```
+
+
+2)Command to create cluster
+
+#kind create cluster --name=<name of cluster > --config=<config file name>
+
+3) Basic information about your Kubernetes cluster
+# kubectl cluster-info --context kind-<cluster name>
+
+4) Get all nodes
+#kubectl get nodes
